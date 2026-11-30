@@ -43,7 +43,7 @@ export async function putEach(
     const batch = keys.slice(start, start + inFlight);
 
     // oxlint-disable-next-line no-await-in-loop -- what bounds the writes in flight
-    await Promise.all(batch.map(async (key) => void (await ctx.storage.put(key, body))));
+    await Promise.all(batch.map((key) => ctx.storage.put(key, body)));
   }
 }
 

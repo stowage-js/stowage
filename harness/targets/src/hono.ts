@@ -24,6 +24,7 @@ export function honoApp<E extends Env>(
   storage: S3Storage | ((c: Context<E>) => S3Storage),
   routes: RouteOptions = suiteRoutes,
 ): Hono<StorageVariables> {
+  // oxlint-disable-next-line no-unsafe-class-instance-assignment -- each chained call returns the instance `new Hono()` made
   return new Hono<StorageVariables>()
     .use(withStorage("storage", storage))
     .on(

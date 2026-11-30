@@ -1959,7 +1959,7 @@ test("the iteration rejects a page token sent earlier in the same walk", async (
 
   const { cursor } = await storage().list().page();
   const failure = await failureOf(async () => {
-    for await (const entry of storage().list()) void entry;
+    for await (const entry of storage().list()) expect(entry.key).toBeTypeOf("string");
   });
 
   expect(failure).toMatchObject({ code: "ProviderError", operation: "list", status: 200 });
@@ -2044,7 +2044,7 @@ test("`invalid` answered to a page the provider's own token asked for stays a `P
   stubFetch(() => answers.shift() ?? listingAnswer());
 
   const failure = await failureOf(async () => {
-    for await (const entry of storage().list()) void entry;
+    for await (const entry of storage().list()) expect(entry.key).toBeTypeOf("string");
   });
 
   expect(failure).toMatchObject({ code: "ProviderError", providerCode: "invalid" });
@@ -2105,7 +2105,7 @@ test("a listing whose `nextPageToken` repeats the token it was sent is a `Provid
   const sent = stubFetch(() => listingAnswer({ items: [listed("a.txt")], nextPageToken: "same" }));
 
   const failure = await failureOf(async () => {
-    for await (const entry of storage().list()) void entry;
+    for await (const entry of storage().list()) expect(entry.key).toBeTypeOf("string");
   });
 
   expect(failure).toMatchObject({ code: "ProviderError", operation: "list" });

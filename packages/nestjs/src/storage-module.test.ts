@@ -42,6 +42,7 @@ function consumerOf(token: symbol): Type<{ readonly storage: unknown }> {
 
 async function contextOf(root: Type): Promise<INestApplicationContext> {
   // NestJS aborts the process on a failed initialization unless told otherwise.
+  // oxlint-disable-next-line no-unsafe-class-instance-assignment -- Nest types its options as a class and documents passing an object literal
   return await NestFactory.createApplicationContext(root, { abortOnError: false, logger: false });
 }
 

@@ -124,7 +124,7 @@ const abortBeforeCommit = (): OperationOptions => {
 const storageWith = async (...keys: readonly string[]): Promise<FsStorage> => {
   const storage = await rootedStorage();
 
-  await Promise.all(keys.map(async (key) => void (await storage.put(key, key))));
+  await Promise.all(keys.map((key) => storage.put(key, key)));
 
   return storage;
 };

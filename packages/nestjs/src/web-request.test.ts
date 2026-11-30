@@ -92,6 +92,7 @@ const platforms: readonly Platform[] = [
   {
     name: "Express",
     create: async (root, bodyParser) =>
+      // oxlint-disable-next-line no-unsafe-class-instance-assignment -- Nest types its options as a class and documents passing an object literal
       await NestFactory.create(root, new ExpressAdapter(), { bodyParser, logger: false }),
   },
   {
@@ -105,6 +106,7 @@ const platforms: readonly Platform[] = [
         adapter.getInstance().addContentTypeParser("*", (_req, _payload, done) => done(null));
       }
 
+      // oxlint-disable-next-line no-unsafe-class-instance-assignment -- Nest types its options as a class and documents passing an object literal
       return await NestFactory.create(root, adapter, { bodyParser, logger: false });
     },
   },
