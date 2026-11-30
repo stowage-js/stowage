@@ -1,5 +1,3 @@
-import type { Server } from "node:http";
-
 import {
   Controller,
   Delete,
@@ -139,6 +137,7 @@ async function startedApp(
   const app = await NestFactory.create(
     applicationModuleOf(s3Storage(configured), routes),
     adapter,
+    // oxlint-disable-next-line no-unsafe-class-instance-assignment -- Nest types its options as a class and documents passing an object literal
     {
       bodyParser: false,
       forceCloseConnections: true,
@@ -148,8 +147,7 @@ async function startedApp(
 
   await app.listen(0, "127.0.0.1");
 
-  // oxlint-disable-next-line no-unsafe-type-assertion -- both platforms listen on `node:http`'s server
-  const address = (app.getHttpServer() as Server).address();
+  const address = app.getHttpServer().address();
 
   if (address === null || typeof address === "string") throw new Error("No TCP port to reach");
 

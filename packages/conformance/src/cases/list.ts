@@ -96,9 +96,7 @@ export const listCases: readonly ConformanceCaseSource[] = [
       // shows up rather than agreeing with the one it names by accident.
       const sizes = new Map(keysBelow(prefix, 3).map((key, index) => [key, 16 * (index + 1)]));
 
-      await Promise.all(
-        [...sizes].map(async ([key, size]) => void (await ctx.storage.put(key, patternOf(size)))),
-      );
+      await Promise.all([...sizes].map(([key, size]) => ctx.storage.put(key, patternOf(size))));
 
       const iterated = await collectEntries(ctx.storage.list({ prefix }));
 
@@ -335,10 +333,7 @@ export const listCases: readonly ConformanceCaseSource[] = [
       // The body names the form, so that two keys the storage folded into one show up as
       // one object holding the other form's body rather than as a key that merely reads.
       await Promise.all(
-        normalForms.map(
-          async ({ form, name }) =>
-            void (await ctx.storage.put(`${prefix}${name}`, utf8.encode(form))),
-        ),
+        normalForms.map(({ form, name }) => ctx.storage.put(`${prefix}${name}`, utf8.encode(form))),
       );
 
       const iterated = await collectEntries(ctx.storage.list({ prefix }));
