@@ -93,6 +93,43 @@ export async function assertNothingBelow(ctx: ConformanceContext, prefix: string
   );
 }
 
+/**
+ * How often a case repeats the keys a provider refused as retryable: a few `503` subrequests
+ * of GCS clear within seconds, while a provider that keeps refusing a key should fail the case.
+ */
+const repeats = 3;
+
+/** The pause before each repeat, so the repeat does not meet the overload that refused the keys. */
+const pauseBeforeRepeat = 1000;
+
+/**
+ * Spec 4.7 leaves a per-key failure to the caller, who may repeat it. Past a thousand keys
+ * GCS answers some subrequests of a batch `503`, so the cases past one thousand delete those
+ * keys again, as a caller would, and read the report only then. The report keeps the count of
+ * the first call, and a failure that is not retryable stays in it.
+ */
+export async function repeatRetryable(
+  ctx: ConformanceContext,
+  report: DeleteReport,
+): Promise<DeleteReport> {
+  let failed = report.failed;
+
+  for (let repeat = 0; repeat < repeats; repeat += 1) {
+    const again = failed.filter((failure) => failure.retryable).map((failure) => failure.key!);
+
+    if (again.length === 0) break;
+
+    // oxlint-disable-next-line no-await-in-loop -- each repeat takes what the last one left
+    await new Promise<void>((resolve) => void setTimeout(resolve, pauseBeforeRepeat));
+    // oxlint-disable-next-line no-await-in-loop -- each repeat takes what the last one left
+    const repeated = await ctx.storage.delete(...again);
+
+    failed = [...failed.filter((failure) => !failure.retryable), ...repeated.failed];
+  }
+
+  return { requested: report.requested, failed };
+}
+
 /** A report of spec 4.7 over keys the provider took: the count it covered, and no failure. */
 export function assertAccepted(report: DeleteReport, requested: number, what: string): void {
   assert(
