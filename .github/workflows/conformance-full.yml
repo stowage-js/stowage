@@ -6,7 +6,8 @@ name: Conformance (full)
 # and no OIDC token, so the real endpoints cannot be part of the pull request gate.
 on:
   schedule:
-    - cron: "17 4 * * *"
+    # Weekly, Monday: a daily run cost more than the signal it added.
+    - cron: "17 4 * * 1"
   workflow_dispatch:
   # For a release workflow to call before it publishes.
   workflow_call:

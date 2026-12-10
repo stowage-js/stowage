@@ -67,7 +67,7 @@ await storage.delete("notes/hello.txt");
   without Node APIs ([the runtime matrix](docs/spec.md#2-runtime-matrix)).
 - **Run against the providers themselves.** One conformance suite runs every adapter against an
   emulator on each pull request, and against AWS S3, Cloudflare R2, Azure Blob Storage and Google
-  Cloud Storage every day and before each release ([`@stowage/conformance`](packages/conformance)).
+  Cloud Storage every week and before each release ([`@stowage/conformance`](packages/conformance)).
 - **Failures to switch on.** A failure is a `StorageError` carrying one of ten codes, and a missing
   object is `NotFound` on every provider ([spec 4.10](docs/spec.md#410-errors)).
 - **Promises written down.** What a caller may rely on is what [the specification](docs/spec.md)
