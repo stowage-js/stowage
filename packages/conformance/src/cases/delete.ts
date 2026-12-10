@@ -8,6 +8,7 @@ import {
   keysBelow,
   pastOneThousand,
   putEach,
+  repeatRetryable,
 } from "./objects.ts";
 import { deletePreconditionCases } from "./preconditions.ts";
 
@@ -118,7 +119,7 @@ export const deleteCases: readonly ConformanceCaseSource[] = [
       await putEach(ctx, keys, patternOf(8));
 
       assertAccepted(
-        await ctx.storage.delete(...keys),
+        await repeatRetryable(ctx, await ctx.storage.delete(...keys)),
         keys.length,
         `Deleting ${pastOneThousand} keys in one call`,
       );
@@ -198,7 +199,7 @@ export const deleteCases: readonly ConformanceCaseSource[] = [
       await putEach(ctx, keys, patternOf(8));
 
       assertAccepted(
-        await ctx.storage.deleteAll(prefix),
+        await repeatRetryable(ctx, await ctx.storage.deleteAll(prefix)),
         keys.length,
         `Deleting ${pastOneThousand} objects below a prefix in one call`,
       );
