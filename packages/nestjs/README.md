@@ -72,7 +72,7 @@ to keep the token to the importing module.
 ## Runtimes
 
 Node 24 and later, with the peer `@nestjs/common` `^12.1.2`. Its floor is 12.1.2, and at this
-release CI ran 12.1.2 as the newest release of NestJS 12, each on Node 24 and Node 26.
+release CI ran 12.6.3 as the newest release of NestJS 12, each on Node 24 and Node 26.
 
 | Platform          | Node | Bun | Deno | `workerd` |
 | ----------------- | ---- | --- | ---- | --------- |
