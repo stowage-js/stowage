@@ -1,6 +1,6 @@
 {
   "name": "@stowage/adapter-gcs",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "stowage adapter for one bucket of Google Cloud Storage, speaking the JSON API without an SDK.",
   "keywords": [
     "adapter",

@@ -1,5 +1,11 @@
 # @stowage/adapter-fs
 
+## 0.7.1
+
+### Patch Changes
+
+- @stowage/core@0.7.1
+
 ## 0.7.0
 
 ### Minor Changes
