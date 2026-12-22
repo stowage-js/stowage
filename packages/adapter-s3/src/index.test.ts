@@ -403,6 +403,7 @@ const readers = {
   stream: async (stored: StoredObject) => {
     const reader = stored.stream().getReader();
 
+    // oxlint-disable-next-line no-await-in-loop -- each read waits for the one before it
     for (;;) if ((await reader.read()).done) return;
   },
   bytes: async (stored: StoredObject) => await stored.bytes(),

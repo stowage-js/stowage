@@ -560,7 +560,10 @@ function zeroes(size: number): ReadableStream<Uint8Array> {
 
   return new ReadableStream({
     pull(controller) {
-      if (pulled >= size) return controller.close();
+      if (pulled >= size) {
+        controller.close();
+        return;
+      }
 
       const chunk = Math.min(mebibyte, size - pulled);
 

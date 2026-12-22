@@ -72,7 +72,10 @@ export async function startRun<Target extends SuiteTarget>(
  * whose storage broke on the way still clears what it wrote.
  */
 export async function cleanUp(target: SuiteTarget, keyPrefix: string): Promise<void> {
-  if (target.cleanup !== undefined) return await target.cleanup(keyPrefix);
+  if (target.cleanup !== undefined) {
+    await target.cleanup(keyPrefix);
+    return;
+  }
 
   const storage = await target.createStorage();
   const report = await storage.deleteAll(keyPrefix);
