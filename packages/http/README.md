@@ -64,7 +64,7 @@ a storage that declares `presignedUrls`, and fail to compile on one that does no
 
 ## Runtimes
 
-Node 24 and later, Bun, Deno and `workerd` at the compatibility date `2026-09-01` without Node APIs. CI last ran green on Bun 1.5.0 and Deno 2.9.9.
+Node 24 and later, Bun, Deno and `workerd` at the compatibility date `2026-09-01` without Node APIs. CI last ran green on Bun 1.5.0 and Deno 2.9.10.
 
 | Server          | Node | Bun | Deno | `workerd` |
 | --------------- | ---- | --- | ---- | --------- |

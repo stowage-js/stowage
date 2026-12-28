@@ -27,7 +27,7 @@ for await (const entry of storage.list({ prefix: "reports/" })) {
 
 ## Runtimes
 
-Node 24 and later, Bun and Deno, on Linux and macOS. `workerd` and Windows are not promised. CI last ran green on Bun 1.5.0 and Deno 2.9.9.
+Node 24 and later, Bun and Deno, on Linux and macOS. `workerd` and Windows are not promised. CI last ran green on Bun 1.5.0 and Deno 2.9.10.
 
 The bundle measures 7.8 kB minified and gzipped, `@stowage/core` included.
 
